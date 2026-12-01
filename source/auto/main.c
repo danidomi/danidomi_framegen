@@ -77,7 +77,9 @@ static int unlocker_running(void) {
 #include "../mihawk/menu_logic.h"   /* o mesmo menu do jogo, para a pagina */
 #define WEB_IN_GAME 0
 #include "../mihawk/web_menu.h"   /* (v1.2.1) http://<IP do PS5>:7979 com o jogo fechado: grava no config */
+#ifndef LPZ_NO_UPDATE_CHECK
 #include "update_check.h"   /* (v1.2.1) aviso de versao nova (so avisa) */
+#endif
 static void web_before(void) {
   settings_load(); g_has_lsfg = access("/data/lpz/lossless.pack", R_OK) == 0;
   FILE *f = fopen("/data/lpz/id.txt", "r"); if (f) { if (fgets(g_player_id, sizeof g_player_id, f)) g_player_id[strcspn(g_player_id, "\r\n")] = 0; fclose(f); }
@@ -123,7 +125,9 @@ int main(void) {
   { char ip[32] = "", m[160]; for (int i = 0; WEB_ENABLED && i < 10 && !web_ip(ip, sizeof ip); i++) sleep(1);   /* (a rede pode demorar no boot) */
     if (ip[0]) snprintf(m, sizeof m, "danidomi Framegen: active. Settings: http://%s:%d", ip, WEB_PORT); else snprintf(m, sizeof m, "danidomi Framegen: automatic frame generation active");
     notify(m); }
+#ifndef LPZ_NO_UPDATE_CHECK
   update_check_start();
+#endif
   for (int ciclo = 1; ; ciclo++) {
     char line[160];
     /* 1. sem jogo: dispara o boot3 (ele espera o jogo para sempre) */

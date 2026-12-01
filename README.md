@@ -1,6 +1,6 @@
 # danidomi Framegen
 
-Frame generation for GTA VI (PPSA38500) on a jailbroken **base PS5**: 30 → 60 FPS with MihawkGen + Guard, built **without the browser menu** (nothing listens on port 7979; use the in-game menu: hold **L1 + R1 + Right** or **L3 + R3 + Right**).
+Frame generation for GTA VI (PPSA38500) on a jailbroken **base PS5**: 30 → 60 FPS with MihawkGen + Guard, with **no network at all**: no browser menu (nothing listens on port 7979), no update check, no problem reports. Use the in-game menu: hold **L1 + R1 + Right** or **L3 + R3 + Right**.
 
 Payload: `danidomi_framegen.elf` (build it with `source/build_noweb.sh`). Settings and logs stay in `/data/lpz/`, so it is a drop-in replacement for LPZ Framegen.
 
@@ -8,16 +8,20 @@ Payload: `danidomi_framegen.elf` (build it with `source/build_noweb.sh`). Settin
 
 danidomi Framegen is a modified version of **[LPZ Framegen](https://github.com/Lilpez/LPZ-Framegen) by Lilpez**, under the GNU GPL v3.0 or later. All the frame generation work is theirs and of the people they credit below (MihawkGen by Mihawk, Sword, Darkatek7, danzig666, leomars32012-cyber and others).
 
-Changes in this version (v0.1):
-- built with `LPZ_NO_WEB`: no HTTP server, notifications without a URL;
-- the "60 FPS on" notification names both menu shortcuts;
-- renamed to danidomi Framegen (notifications, menu title, payload name); version v0.1; the update notice checks this repository;
-- "Report a problem" is off (it needs the original author's private `report_topic.h`).
+Changes from LPZ Framegen v1.2.1:
+- **v0.2**
+  - **Built-in weather fix** can be switched off (*More settings*, or `weather_fix=0` in `/data/lpz/config.txt`; applies at the next game start), so VI-Patch's newer *Weather fix* can be used instead;
+  - no update check (`LPZ_NO_UPDATE_CHECK`): the payload makes no network connections;
+  - *Report a problem* removed from the menu (`LPZ_NO_REPORT`; it needs the original author's private `report_topic.h`).
+- **v0.1**
+  - built with `LPZ_NO_WEB`: no HTTP server, notifications without a URL;
+  - the "60 FPS on" notification names both menu shortcuts;
+  - renamed to danidomi Framegen (notifications, menu title, payload name).
 
 ## Using it with VI-Patch (No clothing and the other patches)
 
 Tested on a **PS5 Slim, firmware 13.60, GTA VI 01.002.001**, with a 60 Hz TV, on 2026-12-01. danidomi Framegen already applies
-what frame generation needs (resolution, motion blur off, lighter shadows and fog, no vignette, the close-game fix and a weather fix),
+what frame generation needs (resolution, motion blur off, lighter shadows and fog, no vignette, the close-game fix and, unless you switch it off, a weather fix),
 so the [VI-Patch](https://github.com/ZiZc3/VI-Patch) XML through [PS Patch System](https://github.com/illusionyy/ps-patch-system)
 only adds the rest.
 
@@ -36,7 +40,7 @@ it shows *"another game patch uses the memory it needs. Frame generation not sta
 | Mandy / Vicky replaces Lucia v1.1, Freecam, Gyro aim (VI-Patch v1.9) | ❌ write inside the same area |
 | No Vignette, No Motion Blur, Close game fix | ⛔ leave off: danidomi Framegen does it already |
 | Weather fix Classic | ⛔ leave off: the built-in weather fix is the same patch |
-| Weather fix (v3.x) | ⛔ leave off: VI-Patch says not to combine it with the Classic fix, which is built in |
+| **Weather fix (v3.x)**, seasons follow the story | ✅ works if you switch **Built-in weather fix** off (*More settings*, then restart the game). Never both: VI-Patch says not to combine it with the Classic fix |
 | 60 FPS, Unlock FPS, 40 FPS, 1080p, 720p, HSgod presets, PS5 Pro presets | ⛔ leave off: they change FPS or resolution |
 
 **Keeping No clothing with the newest VI-Patch:** take the *No clothing* entry (v2.1) from the `PPSA38500.xml` of

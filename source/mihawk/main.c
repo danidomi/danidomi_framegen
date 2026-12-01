@@ -37,7 +37,7 @@ typedef struct { uint32_t app_id; uint64_t u1; uint32_t app_type; char title_id[
 int sceKernelGetAppInfo(pid_t pid, app_info_t *info);
 int sceNotificationSend(int userId, bool isLogged, const char *payload);
 #ifndef LPZ_VERSION
-#define LPZ_VERSION "v0.1"
+#define LPZ_VERSION "v0.2"
 #endif
 static void notify(const char *msg) {
   char buf[512];
@@ -73,7 +73,7 @@ static const char *report_topic(void) {
 static const char *report_topic(void) { return ""; }
 #endif
 #ifndef LPZ_VERSION
-#define LPZ_VERSION "v0.1"
+#define LPZ_VERSION "v0.2"
 #endif
 /* ID do jogador: 6 letras/numeros sorteados uma vez e guardados em /data/lpz/id.txt (sem relacao com conta ou console).
  * A pessoa ve no menu e passa para o desenvolvedor; o report leva o mesmo ID no titulo. */
