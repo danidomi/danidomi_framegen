@@ -14,6 +14,46 @@ Changes in this version (v0.1):
 - renamed to danidomi Framegen (notifications, menu title, payload name); version v0.1; the update notice checks this repository;
 - "Report a problem" is off (it needs the original author's private `report_topic.h`).
 
+## Using it with VI-Patch (No clothing and the other patches)
+
+Tested on a **PS5 Slim, firmware 13.60, GTA VI 01.002.001**, with a 60 Hz TV, on 2026-12-01. danidomi Framegen already applies
+what frame generation needs (resolution, motion blur off, lighter shadows and fog, no vignette, the close-game fix and a weather fix),
+so the [VI-Patch](https://github.com/ZiZc3/VI-Patch) XML through [PS Patch System](https://github.com/illusionyy/ps-patch-system)
+only adds the rest.
+
+**Load order** (Payload Manager): kstuff → patch bundle (PS Patch System) → **danidomi_framegen** → PrefBar (optional) → start the game.
+Don't run the HSgod FPS Unlocker or another frame generation payload together with it.
+
+**Frame generation needs the game memory from `0x936A600` to `0x936BD31`** for its own code. If an XML patch writes there,
+it shows *"another game patch uses the memory it needs. Frame generation not started"*, the game stays at 30 FPS, and
+`/data/lpz/mihawk.txt` ends with `area da rotina (0x936a600) em uso por outro patch`. Nothing crashes; turn that patch off and restart the game.
+
+| VI-Patch entry | With danidomi Framegen |
+|---|---|
+| No Dark Edges, No depth of field, No lens flare, Skip intro logos, First person | ✅ turn on as you like |
+| **No clothing v2.1 or older** (VI-Patch releases up to v1.7.5) | ✅ works |
+| **No clothing v2.2** (VI-Patch v1.8 and later) | ❌ writes at `0x936AE00` |
+| Mandy / Vicky replaces Lucia v1.1, Freecam, Gyro aim (VI-Patch v1.9) | ❌ write inside the same area |
+| No Vignette, No Motion Blur, Close game fix | ⛔ leave off: danidomi Framegen does it already |
+| Weather fix Classic | ⛔ leave off: the built-in weather fix is the same patch |
+| Weather fix (v3.x) | ⛔ leave off: VI-Patch says not to combine it with the Classic fix, which is built in |
+| 60 FPS, Unlock FPS, 40 FPS, 1080p, 720p, HSgod presets, PS5 Pro presets | ⛔ leave off: they change FPS or resolution |
+
+**Keeping No clothing with the newest VI-Patch:** take the *No clothing* entry (v2.1) from the `PPSA38500.xml` of
+[VI-Patch release v1.7.5](https://github.com/ZiZc3/VI-Patch/releases/tag/v1.7.5) and add it to your current
+`/data/user/patches/xml_prospero/PPSA38500.xml` under another name, for example `Name="No clothing v2.1 (framegen-safe)"`,
+then switch that one on and v2.2 off. (VI-Patch has no license, so its patches are not copied into this repository.)
+v2.1 doesn't have v2.2's fix for the story scripts dressing Lucia again: press D-pad Down + R3 again when that happens.
+
+**Preset:** on the base PS5 use **Performance** with motion blur **Off**. Measured with PrefBar: steady 60 FPS, 1% low 43–49,
+about 204 W, CPU about 80 °C. **Balanced** costs 2–3 ms of GPU per frame; in the city the game's own frames then take about 37 ms
+(under 30 FPS), so every 4th or 5th frame is shown twice and the output drops to 53–56 FPS (1% low about 25).
+
+**Without frame generation, for comparison:** the HSgod FPS Unlocker at a real 60 FPS (`res_pct=50`) gives 40–55 FPS in the city on
+the same console, with 5–7 of the 8 CPU cores at 100 %. The limit there is the CPU, so lower graphics settings don't help;
+`lod_scale=75` lowered power and temperature a little. Its own frame generation (v1.30) puts code at `0x9369600`–`0x936A7AC` and
+crashes the game together with VI-Patch's Weather fix or No clothing.
+
 The original LPZ Framegen README follows.
 
 ---
