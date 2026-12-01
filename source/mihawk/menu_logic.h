@@ -194,7 +194,7 @@ static void ui_build(void) {
   ((uint32_t *)g_ui)[12] = FXWORD();   /* chaves do Guard + motion blur (os shaders leem a palavra 12) */
   g_ov_dirty = 1;
   char v[64]; const char *h1 = "", *h2 = "";
-  ui_line(0, 5, g_page ? "  LPZ FRAMEGEN  >  More settings" : "  LPZ FRAMEGEN");
+  ui_line(0, 5, g_page ? "  DANIDOMI FRAMEGEN  >  More settings" : "  DANIDOMI FRAMEGEN");
   ui_line(1, 3, "  60 FPS pauses while this menu is open");
   if (!g_page) {
     const struct preset *pr = &PRESETS[g_set.preset];
@@ -215,7 +215,7 @@ static void ui_build(void) {
     case IT_PRESET: h1 = "Balanced: best image, heavier."; h2 = "Performance: lighter, fewer image fixes."; break;
     case IT_BLUR: h1 = "Blurs moving scenery. Feels smoother."; h2 = "Your character and car always stay sharp."; break;
     case IT_ADV: h1 = "Resolution, sharpness, lag, shortcuts."; break;
-    case IT_REPORT: h1 = "Sends the LPZ log to the developer."; { static char idl[48]; snprintf(idl, sizeof idl, "Your ID: %s  (tell it to the dev)", g_player_id); h2 = idl; } break;
+    case IT_REPORT: h1 = "Sends the log to the developer."; { static char idl[48]; snprintf(idl, sizeof idl, "Your ID: %s  (tell it to the dev)", g_player_id); h2 = idl; } break;
     case IT_CLOSE: h1 = "Saves your settings and closes this menu."; break;
     }
   } else {
@@ -251,7 +251,7 @@ static void ui_build(void) {
 
 /* ---- menu bonito: a vista (linhas do painel) a partir do estado do menu */
 #ifndef LPZ_VERSION
-#define LPZ_VERSION "v1.2.1"
+#define LPZ_VERSION "v0.1"
 #endif
 #include "menu_draw.h"
 static const char *combo_pretty(int i) {   /* "L1+R1+Right" -> "L1 + R1 + Right" */
@@ -388,7 +388,7 @@ static void menu_tick(pid_t pid, uint32_t b, uint64_t now_ms, FILE *log) {
   } else if (!g_combo_fired && g_hold_fg_ms && now_ms - g_hold_fg_ms >= 400) {
     g_combo_fired = 1; g_set.fg = !g_set.fg; settings_save();
     changed = live = 1;
-    notify(g_set.fg ? "LPZ Framegen: frame generation ON" : "LPZ Framegen: frame generation OFF");
+    notify(g_set.fg ? "danidomi Framegen: frame generation ON" : "danidomi Framegen: frame generation OFF");
     if (log) fprintf(log, "atalho: frame gen %d\n", g_set.fg);
   } else if (g_menu_open && !(b & (BT_L1 | BT_R1 | BT_L3 | BT_R3))) {   /* (com os botoes do atalho apertados, nao navega) */
     /* navegacao (com repeticao ao segurar cima/baixo) */

@@ -1,4 +1,4 @@
-/* LPZ Framegen - modo Lossless (LSFG): monta codigo, tabelas de descritores e listas de comandos
+/* danidomi Framegen - modo Lossless (LSFG): monta codigo, tabelas de descritores e listas de comandos
  * a partir das sequencias geradas pelo fg/lsfg/mklsfg.py (shaders do Lossless.dll do jogador).
  * Tres escalas de fluxo (50/65/75% de 4K). Incluido em main.c depois de tdesc/sh/barrier/upload. */
 #pragma once
@@ -17,7 +17,7 @@ static int lp_pack_load(const char *path, char *why, size_t whysz) {
   fclose(pf);
   struct lp_pack_head h; memcpy(&h, b, sizeof h);
   if (memcmp(h.magic, LPZ_PACK_MAGIC, 8)) { free(b); snprintf(why, whysz, "not a Lossless pack"); return 0; }
-  if (h.abi != LPZ_PACK_ABI) { free(b); snprintf(why, whysz, "pack version %u, this LPZ needs %u", h.abi, LPZ_PACK_ABI); return 0; }
+  if (h.abi != LPZ_PACK_ABI) { free(b); snprintf(why, whysz, "pack version %u, this build needs %u", h.abi, LPZ_PACK_ABI); return 0; }
   #define AL4(x) (((x) + 3u) & ~3u)
   uint64_t need = sizeof h + (uint64_t)h.nkernels * sizeof(struct lp_kernel) + (uint64_t)h.nimages * sizeof(struct lp_image) + (uint64_t)h.npasses * sizeof(struct lp_pass)
                   + AL4((uint64_t)h.nhipatch * 4) + AL4((uint64_t)h.consts_len) + AL4((uint64_t)h.code_len);

@@ -1,6 +1,24 @@
-> **danidomi fork.** A modified build of [LPZ Framegen by Lilpez](https://github.com/Lilpez/LPZ-Framegen), GPL-3.0. Changes: built without the browser menu (`LPZ_NO_WEB`: nothing listens on port 7979; use the in-game menu), the "60 FPS on" notification names both menu shortcuts, and `source/build_noweb.sh` builds it. "Report a problem" is off in this build (it needs the author's private `report_topic.h`). All original credit stays with Lilpez and the projects credited below.
+# danidomi Framegen
 
-# LPZ Framegen
+Frame generation for GTA VI (PPSA38500) on a jailbroken **base PS5**: 30 → 60 FPS with MihawkGen + Guard, built **without the browser menu** (nothing listens on port 7979; use the in-game menu: hold **L1 + R1 + Right** or **L3 + R3 + Right**).
+
+Payload: `danidomi_framegen.elf` (build it with `source/build_noweb.sh`). Settings and logs stay in `/data/lpz/`, so it is a drop-in replacement for LPZ Framegen.
+
+## Credits
+
+danidomi Framegen is a modified version of **[LPZ Framegen](https://github.com/Lilpez/LPZ-Framegen) by Lilpez**, under the GNU GPL v3.0 or later. All the frame generation work is theirs and of the people they credit below (MihawkGen by Mihawk, Sword, Darkatek7, danzig666, leomars32012-cyber and others).
+
+Changes in this version (v0.1):
+- built with `LPZ_NO_WEB`: no HTTP server, notifications without a URL;
+- the "60 FPS on" notification names both menu shortcuts;
+- renamed to danidomi Framegen (notifications, menu title, payload name); version v0.1; the update notice checks this repository;
+- "Report a problem" is off (it needs the original author's private `report_topic.h`).
+
+The original LPZ Framegen README follows.
+
+---
+
+## Original README: LPZ Framegen
 
 Frame generation injected into a PS5 game on a jailbroken **base PS5**: the game runs at a locked 30 FPS and LPZ Framegen inserts a generated frame between every two real ones, so the TV gets **60 frames per second**. Research code.
 

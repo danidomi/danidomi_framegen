@@ -97,7 +97,7 @@ static int try_patch(pid_t pid) {
     if (kernel_proc_copyout(pid, CAVE_STATE, rec, sizeof rec)) return 0;
     for (size_t i = 0; i < sizeof rec; i++) used |= rec[i];
     if (used) { fprintf(g_log, "registro do 3o buffer (%#llx) em uso por outro patch: nada aplicado\n", (unsigned long long)CAVE_STATE);
-      notify("LPZ Framegen: another game patch uses the memory LPZ needs. Frame generation not started"); return -8; } }
+      notify("danidomi Framegen: another game patch uses the memory it needs. Frame generation not started"); return -8; } }
   const uint64_t POOL_STOCK = 0x185c00000ULL, POOL_NEW = POOL_STOCK - POOL_CUT;
   for (int i = 0; i < 10; i++) {
     uint64_t v = 0; kernel_proc_copyout(pid, BASE + POOL_RVAS[i], &v, 8);
@@ -206,9 +206,9 @@ int main(void) {
   g_log = fopen("/data/lpz/boot3.txt", "w"); if (!g_log) return 1;
   setvbuf(g_log, NULL, _IONBF, 0);
   fprintf(g_log, "lpz framegen boot3: esperando o jogo abrir\n");
-  if (find_game() > 0) { fprintf(g_log, "o jogo ja esta aberto: feche e rode de novo\n"); fclose(g_log); notify("LPZ Framegen: close the game and run again"); return 1; }
+  if (find_game() > 0) { fprintf(g_log, "o jogo ja esta aberto: feche e rode de novo\n"); fclose(g_log); notify("danidomi Framegen: close the game and run again"); return 1; }
 #ifndef WAIT_FOREVER
-  notify("LPZ Framegen: ready. Start the game");
+  notify("danidomi Framegen: ready. Start the game");
 #endif
   long start = ms_now(); pid_t pid = -1;
 #ifdef WAIT_FOREVER
@@ -216,7 +216,7 @@ int main(void) {
 #else
   while (ms_now() - start < 600000) { pid = find_game(); if (pid > 0) break; usleep(1000); }
 #endif
-  if (pid <= 0) { fprintf(g_log, "o jogo nao abriu em 10 min\n"); fclose(g_log); notify("LPZ Framegen: timed out"); return 1; }
+  if (pid <= 0) { fprintf(g_log, "o jogo nao abriu em 10 min\n"); fclose(g_log); notify("danidomi Framegen: timed out"); return 1; }
   fprintf(g_log, "pid=%d achado em %ld ms\n", pid, ms_now() - start);
   int r = 0, tries = 0;
   for (; tries < 5000; tries++) {                       /* ate ~5 s de tentativas */
@@ -240,6 +240,6 @@ int main(void) {
     apply_fix_group(pid, &g_res_fix, 1, "resolucao interna (TAA2U)");
     if (frozen) kill(pid, SIGCONT); }
   fclose(g_log);
-  notify(r == 1 ? "LPZ Framegen: third buffer + 128 MB pool ready" : "LPZ Framegen: not applied, see heap.txt");
+  notify(r == 1 ? "danidomi Framegen: third buffer + 128 MB pool ready" : "danidomi Framegen: not applied, see heap.txt");
   return r == 1 ? 0 : 1;
 }

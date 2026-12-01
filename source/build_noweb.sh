@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# danidomi fork: build lpz_framegen.elf without the browser menu (LPZ_NO_WEB), as the README describes:
+# danidomi fork: build danidomi_framegen.elf without the browser menu (LPZ_NO_WEB), as the README describes:
 # boot3, the injector (-DMODE=2 -DAUTO -DNO_LSFG), then the launcher embedding both.
 # Usage: PS5_PAYLOAD_SDK=<sdk> [LLVM_CONFIG=<llvm-config>] source/build_noweb.sh [out-dir]
 set -e
@@ -11,5 +11,5 @@ LIBS=(-lc -lkernel_web -lSceLibcInternal -lSceNet -lSceNotification)
 (cd "$SRC/boot3"  && "$CC" "${CF[@]}" -o "$O/menoli_boot3.elf" main.c "${LIBS[@]}")
 (cd "$SRC/mihawk" && "$CC" "${CF[@]}" -DMODE=2 -DAUTO -DNO_LSFG -o "$O/menoli_mihawk.elf" main.c weights.c "${LIBS[@]}")
 (cd "$SRC/auto"   && "$CC" "${CF[@]}" -DBOOT3_ELF="$O/menoli_boot3.elf" -DMIHAWK_ELF="$O/menoli_mihawk.elf" \
-    -o "$O/lpz_framegen.elf" main.c "${LIBS[@]}" -lSceHttp2 -lSceSsl)
-ls -la "$O/lpz_framegen.elf"
+    -o "$O/danidomi_framegen.elf" main.c "${LIBS[@]}" -lSceHttp2 -lSceSsl)
+ls -la "$O/danidomi_framegen.elf"

@@ -1,4 +1,4 @@
-/* LPZ Framegen - menu v1.2: desenha o painel inteiro (formas + texto Inter) numa imagem RGBA8 pre-multiplicada.
+/* danidomi Framegen - menu v1.2: desenha o painel inteiro (formas + texto Inter) numa imagem RGBA8 pre-multiplicada.
  * O shader do menu so mistura essa imagem por cima do quadro. O mesmo codigo roda no PC (bench/menu) para a previa.
  * Coordenadas em pixels de uma saida 4K. Puro C, sem dependencias. */
 #pragma once
@@ -150,7 +150,7 @@ static int md_render(uint32_t *buf, int w, int h, const struct md_view *v) {
     const struct md_row *r = &v->r[i]; int rh = md_row_h(r), yc = y + rh / 2;
     switch (r->kind) {
     case MD_HEADER: {
-      int tx = x + md_text(&F_TITLE_B, x, y + 92, "LPZ", 0, C_ACC, 1) + 18;
+      int tx = x + md_text(&F_TITLE_B, x, y + 92, "danidomi", 0, C_ACC, 1) + 18;
       md_text(&F_TITLE_S, tx, y + 92, "Framegen", 0, C_WHITE, 1);
       if (r->value) {
         int vw = md_text_w(&F_VER, r->value) + 48;
