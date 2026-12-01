@@ -4,6 +4,21 @@
  * Quem inclui define web_before() (antes de cada pedido) e web_after() (depois de uma mudanca). Sem threads: web_poll()
  * e chamada no laco de quem inclui e so atende se houver conexao esperando. */
 #pragma once
+#ifdef LPZ_NO_WEB
+#include <unistd.h>
+/* danidomi fork: built without the browser menu. Nothing listens on WEB_PORT; web_ip() reports no address, so the
+ * notifications use their text without a URL, and the in-game menu (controller shortcut) is the only menu. */
+#define WEB_PORT 7979
+#define WEB_ENABLED 0
+static int g_web = -1;
+static void web_before(void);
+static void web_after(void);
+static int web_open(void) { return 0; }
+static void web_close(void) {}
+static int web_ip(char *out, size_t n) { (void)out; (void)n; return 0; }
+static void web_poll(int ms) { usleep((useconds_t)ms * 1000); }
+#else
+#define WEB_ENABLED 1
 #include <sys/socket.h>
 #include <sys/select.h>
 #include <netinet/in.h>
@@ -131,3 +146,4 @@ static void web_poll(int ms) {
   fd_set r; FD_ZERO(&r); FD_SET(g_web, &r); struct timeval tv = {ms / 1000, (ms % 1000) * 1000};
   if (select(g_web + 1, &r, NULL, NULL, &tv) > 0) { int c = accept(g_web, NULL, NULL); if (c >= 0) web_serve(c); }
 }
+#endif /* LPZ_NO_WEB */

@@ -963,7 +963,7 @@ int main(void) {
 #ifdef AUTO
     { char hm[160], ip[32]; g_web_pid = pid; web_open();
       if (web_ip(ip, sizeof ip)) snprintf(hm, sizeof hm, "LPZ Framegen: 60 FPS on. Menu: hold %s%s, or open http://%s:%d", COMBOS[g_set.c_menu].name, (COMBOS[g_set.c_menu].mask & BT_L1) ? " (or L3+R3+Right)" : "", ip, WEB_PORT);
-      else snprintf(hm, sizeof hm, "LPZ Framegen: 60 FPS on. Hold %s to open the menu", COMBOS[g_set.c_menu].name);
+      else snprintf(hm, sizeof hm, "LPZ Framegen: 60 FPS on. Hold %s%s to open the menu", COMBOS[g_set.c_menu].name, (COMBOS[g_set.c_menu].mask & BT_L1) ? " (or L3+R3+Right)" : "");
       notify(hm); }
 #else
     notify("LPZ Framegen: MihawkGen ON for 30 s");
@@ -1039,7 +1039,7 @@ int main(void) {
           if (r) { g_vg_hold = 0; apply_live(pid); t_vg_on = t; fprintf(f, "t=%d vetores do jogo prontos: frame gen ligada\n", t);
                    { char hm[160], ip[32]; g_web_pid = pid; web_open();
       if (web_ip(ip, sizeof ip)) snprintf(hm, sizeof hm, "LPZ Framegen: 60 FPS on. Menu: hold %s%s, or open http://%s:%d", COMBOS[g_set.c_menu].name, (COMBOS[g_set.c_menu].mask & BT_L1) ? " (or L3+R3+Right)" : "", ip, WEB_PORT);
-      else snprintf(hm, sizeof hm, "LPZ Framegen: 60 FPS on. Hold %s to open the menu", COMBOS[g_set.c_menu].name);
+      else snprintf(hm, sizeof hm, "LPZ Framegen: 60 FPS on. Hold %s%s to open the menu", COMBOS[g_set.c_menu].name, (COMBOS[g_set.c_menu].mask & BT_L1) ? " (or L3+R3+Right)" : "");
       notify(hm); } }
         }
         RD();

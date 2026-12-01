@@ -120,7 +120,7 @@ int main(void) {
    * ele pode destravar o FPS (o padrao dele e fps=60) e brigar com as mesmas correcoes: avisa. */
   if (unlocker_running()) { logf2("aviso: FPS Unlocker rodando junto (nao e preciso)"); notify("LPZ Framegen: the FPS Unlocker is not needed - remove it from autoload"); }
   web_open();
-  { char ip[32] = "", m[160]; for (int i = 0; i < 10 && !web_ip(ip, sizeof ip); i++) sleep(1);   /* (a rede pode demorar no boot) */
+  { char ip[32] = "", m[160]; for (int i = 0; WEB_ENABLED && i < 10 && !web_ip(ip, sizeof ip); i++) sleep(1);   /* (a rede pode demorar no boot) */
     if (ip[0]) snprintf(m, sizeof m, "LPZ Framegen: active. Settings: http://%s:%d", ip, WEB_PORT); else snprintf(m, sizeof m, "LPZ Framegen: automatic frame generation active");
     notify(m); }
   update_check_start();

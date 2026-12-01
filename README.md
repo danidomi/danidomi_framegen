@@ -1,3 +1,5 @@
+> **danidomi fork.** A modified build of [LPZ Framegen by Lilpez](https://github.com/Lilpez/LPZ-Framegen), GPL-3.0. Changes: built without the browser menu (`LPZ_NO_WEB`: nothing listens on port 7979; use the in-game menu), the "60 FPS on" notification names both menu shortcuts, and `source/build_noweb.sh` builds it. "Report a problem" is off in this build (it needs the author's private `report_topic.h`). All original credit stays with Lilpez and the projects credited below.
+
 # LPZ Framegen
 
 Frame generation injected into a PS5 game on a jailbroken **base PS5**: the game runs at a locked 30 FPS and LPZ Framegen inserts a generated frame between every two real ones, so the TV gets **60 frames per second**. Research code.
