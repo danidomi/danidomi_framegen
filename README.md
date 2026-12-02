@@ -6,9 +6,13 @@ Payload: `danidomi_framegen.elf` (build it with `source/build_noweb.sh`). Settin
 
 ## Credits
 
-danidomi Framegen is a modified version of **[LPZ Framegen](https://github.com/Lilpez/LPZ-Framegen) by Lilpez**, under the GNU GPL v3.0 or later. All the frame generation work is theirs and of the people they credit below (MihawkGen by Mihawk, Sword, Darkatek7, danzig666, leomars32012-cyber and others).
+danidomi Framegen is a modified version of **[LPZ Framegen](https://github.com/Lilpez/LPZ-Framegen) by Lilpez**, under the GNU GPL v3.0 or later. v0.3 is based on LPZ Framegen v1.3. All the frame generation work is theirs and of the people they credit below (MihawkGen by Mihawk, Sword, Darkatek7, danzig666, leomars32012-cyber and others).
 
-Changes from LPZ Framegen v1.2.1:
+Changes from LPZ Framegen:
+- **v0.3** (based on LPZ Framegen **v1.3**)
+  - all of v1.3: no kernel panic when closing the game and no crash in rest mode, no crash after time on the map, no stutter or double speed, 60 FPS in menus and cutscenes, map/minimap/mission icons at 60 FPS, new FPS counter, reorganized menu with the Custom preset, only one copy runs at a time;
+  - the *Built-in weather fix* switch and the `network=0` option from v0.2 are now part of LPZ Framegen itself (thanks, Lilpez); this build forces `network=0` and still has no browser menu, update check or *Report a problem*;
+  - the "60 FPS on" notification names both menu shortcuts.
 - **v0.2**
   - **Built-in weather fix** can be switched off (*More settings*, or `weather_fix=0` in `/data/lpz/config.txt`; applies at the next game start), so VI-Patch's newer *Weather fix* can be used instead;
   - no update check (`LPZ_NO_UPDATE_CHECK`): the payload makes no network connections;
@@ -20,7 +24,7 @@ Changes from LPZ Framegen v1.2.1:
 
 ## Using it with VI-Patch (No clothing and the other patches)
 
-Tested on a **PS5 Slim, firmware 13.60, GTA VI 01.002.001**, with a 60 Hz TV, on 2026-12-01. danidomi Framegen already applies
+Tested on a **PS5 Slim, firmware 13.60, GTA VI 01.002.001**, with a 60 Hz TV, on 2026-12-01 (VI-Patch v1.8–v1.9.1). danidomi Framegen already applies
 what frame generation needs (resolution, motion blur off, lighter shadows and fog, no vignette, the close-game fix and, unless you switch it off, a weather fix),
 so the [VI-Patch](https://github.com/ZiZc3/VI-Patch) XML through [PS Patch System](https://github.com/illusionyy/ps-patch-system)
 only adds the rest.
@@ -34,7 +38,7 @@ it shows *"another game patch uses the memory it needs. Frame generation not sta
 
 | VI-Patch entry | With danidomi Framegen |
 |---|---|
-| No Dark Edges, No depth of field, No lens flare, Skip intro logos, First person | ✅ turn on as you like |
+| No Dark Edges, No depth of field, No lens flare, Skip intro logos, First person, No Camera Shake (v1.9.1) | ✅ turn on as you like |
 | **No clothing v2.1 or older** (VI-Patch releases up to v1.7.5) | ✅ works |
 | **No clothing v2.2** (VI-Patch v1.8 and later) | ❌ writes at `0x936AE00` |
 | Mandy / Vicky replaces Lucia v1.1, Freecam, Gyro aim (VI-Patch v1.9) | ❌ write inside the same area |
@@ -78,6 +82,44 @@ Built and tested against one title so far: **PPSA38500**. Two frame generators a
 - **Lossless** (optional): the frame generation from **Lossless Scaling**. LPZ does not include it. If you own Lossless Scaling, the [LPZ Lossless Builder](https://lilpez.github.io/LPZ-Framegen/builder/) turns your own copy into a file the PS5 can load ([how](#lossless-generator-optional)).
 
 On top of either one, **Guard** uses the game's own motion vectors and depth to fix what the generator gets wrong: the character's head and hair, subtitles copied by the generator, the dark band at the screen edge, and text that smears when it moves.
+
+## What's new in v1.3
+
+Bug fixes and polish for v1.2.1. Just replace the elf. **Your `lossless.pack` keeps working**: LPZ updates the FPS counter and Guard inside it when it loads, so there is no need to build it again.
+
+**Fixes**
+
+1. **Kernel panic when closing the game, and crashes in rest mode.** LPZ now stops touching the game the moment it starts closing or is suspended, and picks up again when you come back.
+2. **Crash after staying a while on the map.** LPZ could switch the HUD layer it reads to the map's own texture.
+3. **LPZ not starting on firmware 11.60.** The new-version check is gone (it never downloaded anything, but on that firmware it stopped LPZ from starting).
+4. **Stutter and moments of double speed.** LPZ kept asking the screen for 60 Hz several times per second (a rule from v1.2.1); with fix 5 it is no longer needed. LPZ also never lets the game run faster than its own 30 FPS.
+5. **Menus and cutscenes at 60 FPS.** The game switched the screen to 30 Hz there; LPZ now keeps 60 Hz.
+6. **Map, minimap and mission icons at 60 FPS** (Lossless). Guard now takes only the HUD that stands still (subtitles, fixed text) from the real frame. With MihawkGen the big map can still look rough while it scrolls.
+7. **FPS counter** no longer flickers, and has a new look: the frame rate on screen in large type, the game's own frame rate small below.
+8. **One LPZ at a time.** Loading it twice no longer runs two copies (idea by thegl0w).
+9. **Waiting more than 10 minutes** before starting the game no longer leaves LPZ inactive.
+10. **Clear messages** when LPZ was loaded after the game, or another tool uses the memory it needs.
+11. **120 Hz warning** when the PS5 outputs 120 Hz.
+12. **One-time notice** that HDR mode is experimental.
+13. **Crash logs are kept** (`mihawk_prev.txt`) and go with the report.
+
+**Menu**
+
+- Main page: *Frame generation*, *Generator*, *Preset* (Balanced, Performance and the new **Custom**) and *More settings*.
+- *More settings*: **Image fixes** (Full / Light) and **Motion blur**, which Custom uses, then Sharpness, Render resolution, Input lag, FPS counter, the game tweaks, Menu shortcut and **Report a problem** (moved here).
+- Frame generation keeps running while the menu is open.
+- Faster to navigate, and a notification shows while the generator switches.
+
+**New options**
+
+- *Built-in weather fix* can be turned off, to use VI-Patch's weather fix instead (idea by danidomi).
+- `network=0` in `/data/lpz/config.txt` turns off the browser menu and reports (idea by danidomi).
+- **PS5 Payload Manager:** add `https://raw.githubusercontent.com/Lilpez/LPZ-Framegen/main/payloads.json` as a source to update LPZ from the console.
+
+**Lossless builder**
+
+- Needs **Lossless Scaling 3.2.2 or newer** (the version that ships the Vulkan shaders). An older `Lossless.dll` now gets a clear message instead of `KeyError`.
+- Finds the shaders by their content, so a Lossless Scaling update that renumbers them keeps working.
 
 ## What's new in v1.2.1
 
@@ -154,7 +196,7 @@ Each change is written only if the game code matches the expected bytes, so a di
 | **L1 + R1 + Right** or **L3 + R3 + Right** | Open / close the menu |
 | **L1 + R1 + Left** | Turn frame generation on / off |
 
-Frame generation pauses while the menu is open and comes back when you close it.
+Frame generation keeps running while the menu is open.
 
 **Menu in the browser:** open `http://<PS5 IP>:7979` on a phone or PC on the same network. Same options as the in-game menu; changes apply right away while you play.
 
@@ -169,29 +211,34 @@ Frame generation pauses while the menu is open and comes back when you close it.
 | --- | --- |
 | **Performance** *(default)* | The generator plus the character and subtitle fixes. Lightest. Recommended for most players. |
 | **Balanced** | Every image fix (edges, moving text, the rest of the screen) plus motion blur (*Medium*). Best image, about 2-3 ms more GPU time. |
+| **Custom** | Your own mix: *Image fixes* and *Motion blur* in *More settings*. Changing either of them on Balanced or Performance switches to Custom. |
 
-Changing the generator applies when the menu closes. Presets and motion blur apply immediately.
+Changing the generator applies when the menu closes (a notification shows while it switches). Presets apply immediately.
 
 ### More settings
 
 | Option | Notes |
 | --- | --- |
-| Render resolution | **60%** (recommended) or **50%**. 50% is unstable and shows visual glitches. Applies the next time the game starts. |
+| Image fixes | *Full* (every image fix, as in Balanced) or *Light* (character and subtitle fixes, as in Performance). |
+| Motion blur | Off / Low / Medium / High. A soft blur on moving scenery; your character, your car and the HUD stay sharp. |
 | Sharpness | Sharpening of the final image (4 is the default). |
+| Render resolution | **60%** (recommended) or **50%**. 50% is unstable and shows visual glitches. Applies the next time the game starts. |
 | Input lag | *Lower lag* (default, frame queue of 2) or *Smoother* (3: steadier pacing, a little more delay). |
-| FPS counter | Shows the frame rate in the corner. |
+| FPS counter | Shows the frame rate in the corner: the frame rate on screen in large type, the game's own below. |
 | Lighter graphics | Lighter shadows and fog (on by default). Applies the next time the game starts. |
 | Vignette | The game's dark screen edges (off by default). Applies the next time the game starts. |
+| Built-in weather fix | On by default. Turn it off to use VI-Patch's weather fix instead. Applies the next time the game starts. |
 | Menu shortcut | Change the button combination. |
+| Report a problem | Sends the LPZ log to the developer. Only use it if something went wrong. |
 
-The *More settings* page also shows **your ID** (6 letters and numbers). It is random, created once on your console, and not linked to your account.
+The *Report a problem* line shows **your ID** (6 letters and numbers). It is random, created once on your console, and not linked to your account.
 
 ## Lossless generator (optional)
 
 Lossless Scaling is a paid app by THS. **LPZ does not include any of it.** If you own it, you can build a small file from your own copy that LPZ loads on the PS5:
 
 1. Open the **[LPZ Lossless Builder](https://lilpez.github.io/LPZ-Framegen/builder/)** in Chrome, Edge or Firefox, on Windows, macOS or Linux. Nothing to install. (Prefer to keep it offline? `LPZ-Lossless-Builder.zip` in the [latest release](https://github.com/Lilpez/LPZ-Framegen/releases/latest) has the same page: unzip it and open `index.html`.)
-2. Find `Lossless.dll` in your Lossless Scaling folder, usually
+2. Update Lossless Scaling on Steam (**3.2.2 or newer** is needed), then find `Lossless.dll` in its folder, usually
    `C:\Program Files (x86)\Steam\steamapps\common\Lossless Scaling\Lossless.dll`
    (in Steam: right click Lossless Scaling > Manage > Browse local files).
 3. Drop `Lossless.dll` on the page. It extracts the shaders and compiles them for the PS5 GPU, **all inside your browser**: the file is not uploaded anywhere. It takes about 20 seconds.
@@ -214,12 +261,13 @@ Nothing to set up: if HDR is on in the PS5 settings, LPZ just works in HDR and s
 - **The menu does not open** for some players (remapped controller buttons, some firmwares). Try **L3 + R3 + Right**, or use the browser menu at `http://<PS5 IP>:7979`.
 - **Other game patches:** v1.2.1 no longer shares memory with VI-Patch and ps-patch-system, but patches that change resolution, FPS or motion blur can still conflict. Turn those options off in the other patch.
 - **50% resolution** shows visual glitches.
+- **MihawkGen and the big map:** the map can look rough while it scrolls (its motion estimation misses there). Lossless handles it.
 - **Hair** can still look a little soft in motion; the game gives no motion vectors for it.
 - Firmware 9.60: generated frames may never reach the screen (not fixed yet).
 
 ## Reporting a problem
 
-- In the game: **menu > Report a problem**. It sends the LPZ log (no personal data) and shows your ID. Tell the ID to the developer when you get in touch.
+- In the game: **menu > More settings > Report a problem**. It sends the LPZ log (no personal data) and shows your ID. Tell the ID to the developer when you get in touch.
 - On GitHub: fill a [test report](https://github.com/Lilpez/LPZ-Framegen/issues/new?template=test-report.yml).
 
 Settings are saved in `/data/lpz/config.txt`. Logs are in `/data/lpz/*.txt`.
@@ -237,6 +285,12 @@ Settings are saved in `/data/lpz/config.txt`. Logs are in `/data/lpz/*.txt`.
 | Screen tearing | Fixed in v1.2 (vsync forced) |
 | Menu not opening on some consoles | v1.2.1: second shortcut (L3 + R3 + Right) and browser menu |
 | Working together with other game patches | v1.2.1: separate memory area, checked before use (feedback welcome) |
+| Menus and cutscenes stuck at 30 FPS | v1.3 |
+| Map, minimap and mission icons at 30 FPS | v1.3 (Lossless) |
+| Crash when closing the game / in rest mode | v1.3 |
+| FPS counter flickering | v1.3 |
+| Update from the PS5 Payload Manager | v1.3 (`payloads.json` source) |
+| Skip intro | Not in LPZ: use VI-Patch |
 | Character flicker in Performance | v1.2.1 |
 | Firmware 9.60 | Investigating |
 

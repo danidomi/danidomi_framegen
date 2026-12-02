@@ -5,9 +5,9 @@
  * e chamada no laco de quem inclui e so atende se houver conexao esperando. */
 #pragma once
 #ifdef LPZ_NO_WEB
-#include <unistd.h>
-/* danidomi fork: built without the browser menu. Nothing listens on WEB_PORT; web_ip() reports no address, so the
+/* danidomi Framegen: built without the browser menu. Nothing listens on WEB_PORT; web_ip() reports no address, so the
  * notifications use their text without a URL, and the in-game menu (controller shortcut) is the only menu. */
+#include <unistd.h>
 #define WEB_PORT 7979
 #define WEB_ENABLED 0
 static int g_web = -1;
@@ -30,6 +30,7 @@ static void web_before(void);
 static void web_after(void);
 
 static int web_open(void) {
+  if (!g_network) return 0;   /* (0012) network=0: sem pagina */
   if (g_web >= 0) return 1;
   int s = socket(AF_INET, SOCK_STREAM, 0); if (s < 0) return 0;
   int one = 1; setsockopt(s, SOL_SOCKET, SO_REUSEADDR, &one, sizeof one);
@@ -40,6 +41,7 @@ static int web_open(void) {
 static void web_close(void) { if (g_web >= 0) { close(g_web); g_web = -1; } }
 /* IP do console na rede local (UDP "conectado" nao manda nada; so escolhe a interface) */
 static int web_ip(char *out, size_t n) {
+  if (!g_network) return 0;   /* (0012) sem pagina: os avisos nao mostram o endereco */
   int s = socket(AF_INET, SOCK_DGRAM, 0); if (s < 0) return 0;
   struct sockaddr_in a; memset(&a, 0, sizeof a); a.sin_family = AF_INET; a.sin_port = htons(53); a.sin_addr.s_addr = inet_addr("1.1.1.1");
   int ok = 0;
@@ -113,7 +115,7 @@ static const char WEB_HTML[] =
 "else if(r.k==4)h+=\"<div class='r\"+c+\"' \"+on+\"go(1,0)'><span class=lb>\"+e(r.l)+\"</span><span class=ar>&#8250;</span></div>\";"
 "else if(r.k==6){var d='';for(var x=0;x<r.n;x++)d+='<i'+(x==r.b?' class=a':'')+'></i>';h+=\"<div class='ps\"+c+\"' \"+on+\"sel(\"+r.it+\")'><span onclick='event.stopPropagation();act(\"+r.it+\",\\\"l\\\")'>&#8249;</span>\"+e(r.l)+\"<span onclick='event.stopPropagation();act(\"+r.it+\",\\\"r\\\")'>&#8250;</span></div><div class=dots>\"+d+'</div>'}"
 "else if(r.k==7)h+='<div class=ds>'+e(r.l)+'</div>';else if(r.k==8)h+=\"<div class='hp\"+(r.w?' w':'')+\"'>\"+e(r.l)+'</div>';else if(r.k==10)h+='<div class=gap></div>';"
-"else if(r.k==9)h+='<div class=ft>'+(j.page?\"<a onclick='go(0,4)'>&#8249; Back</a>\":'<span>Menu in game: '+e(r.v)+'</span>')+'<span>Saved automatically</span></div>'}"
+"else if(r.k==9)h+='<div class=ft>'+(j.page?\"<a onclick='go(0,3)'>&#8249; Back</a>\":'<span>Menu in game: '+e(r.v)+'</span>')+'<span>Saved automatically</span></div>'}"
 "if(j.upd)h=\"<a class=up href='https://github.com/Lilpez/LPZ-Framegen/releases/latest' target=_blank>danidomi Framegen \"+e(j.upd)+\" is out. Download it on GitHub &#8250;</a>\"+h;"
 "document.getElementById('m').innerHTML=h+'<div class=note>'+(j.game?'Changes apply in the game right away.':'')+'</div>'}"
 "function sel(i){S=i;load()}load();setInterval(load,1500)</script></body></html>";
@@ -130,7 +132,7 @@ static void web_serve(int s) {
     if (req[0] == 'P') {
       const char *k = strstr(req, "k="); char kc = k ? k[2] : 0;
       uint32_t bt = kc == 'r' ? BT_RIGHT : kc == 'l' ? BT_LEFT : kc == 'x' ? BT_CROSS : 0;
-      int skip = (!p && (sl == IT_ADV || sl == IT_CLOSE)) || (p && sl == AV_BACK) || (!p && sl == IT_REPORT && bt != BT_CROSS);   /* paginas: na propria pagina */
+      int skip = (!p && (sl == IT_ADV || sl == IT_CLOSE)) || (p && sl == AV_BACK) || (p && sl == AV_REPORT && bt != BT_CROSS);   /* paginas: na propria pagina */
       if (bt && !skip) { int gp = g_page, gs = g_sel; menu_change(p, sl, bt); g_page = gp; g_sel = gs;
         if (!p && sl == IT_GEN && !g_menu_open && lossless_ready()) snprintf(g_msg, sizeof g_msg, "  Switching generator...");
         web_after(); }
